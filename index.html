@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 Garden Game - Edição Brasil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- HUD Superior -->
+        <div class="hud">
+            <div class="hud-left">
+                <div class="hud-item">
+                    <span class="label">💰 Dinheiro:</span>
+                    <span id="money" class="value">0</span>
+                </div>
+                <div class="hud-item">
+                    <span class="label">📊 Nível:</span>
+                    <span id="level" class="value">1</span>
+                </div>
+            </div>
+            
+            <div class="hud-center">
+                <div class="climate-display">
+                    <div class="climate-info">
+                        <span class="label">🕐 Hora:</span>
+                        <span id="time" class="value">12:00</span>
+                    </div>
+                    <div class="climate-info">
+                        <span class="label">📅 Dia:</span>
+                        <span id="day" class="value">1</span>
+                    </div>
+                    <div class="climate-info">
+                        <span class="label">🍂 Estação:</span>
+                        <span id="season" class="value">Verão</span>
+                    </div>
+                    <div class="climate-info">
+                        <span class="label">🌡️ Temp:</span>
+                        <span id="temp" class="value">25°C</span>
+                    </div>
+                    <div class="climate-info">
+                        <span class="label">🌤️ Clima:</span>
+                        <span id="weather" class="value">Ensolarado</span>
+                    </div>
+                    <div class="climate-info">
+                        <span class="label">⚡ Evento:</span>
+                        <span id="event" class="value">Nenhum</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hud-right">
+                <button id="toggleInventory" class="hud-btn">🎒 Inventário</button>
+                <button id="toggleShop" class="hud-btn">🏪 Loja</button>
+                <button id="saveGame" class="hud-btn">💾 Salvar</button>
+            </div>
+        </div>
+
+        <!-- Main Game Area -->
+        <div class="main-content">
+            <!-- Game Map -->
+            <div class="game-map" id="gameMap">
+                <!-- Planting Area -->
+                <div class="map-zone planting-zone">
+                    <h3>🌿 Área de Plantio</h3>
+                    <div class="planting-grid" id="plantingGrid"></div>
+                </div>
+
+                <!-- Shop Area -->
+                <div class="map-zone shop-zone">
+                    <h3>🏪 Loja de Sementes</h3>
+                    <div class="shop-grid" id="seedShop"></div>
+                </div>
+
+                <!-- Gear Shop -->
+                <div class="map-zone gear-shop-zone">
+                    <h3>⚙️ Loja de Equipamentos</h3>
+                    <div class="gear-grid" id="gearShop"></div>
+                </div>
+
+                <!-- Egg Shop -->
+                <div class="map-zone egg-shop-zone">
+                    <h3>🥚 Loja de Ovos</h3>
+                    <div class="egg-grid" id="eggShop"></div>
+                </div>
+
+                <!-- Selling Area -->
+                <div class="map-zone selling-zone">
+                    <h3>💵 Área de Venda</h3>
+                    <button id="sellAll" class="sell-btn">Vender Tudo</button>
+                    <div id="sellingInfo"></div>
+                </div>
+
+                <!-- Pets Area -->
+                <div class="map-zone pets-zone">
+                    <h3>🐶 Meus Pets</h3>
+                    <div class="pets-grid" id="petsDisplay"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modals -->
+        <!-- Inventory Modal -->
+        <div id="inventoryModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🎒 Inventário</h2>
+                    <button class="close-btn" onclick="closeInventory()">&times;</button>
+                </div>
+                <div class="modal-body" id="inventoryBody"></div>
+            </div>
+        </div>
+
+        <!-- Shop Modal -->
+        <div id="shopModal" class="modal">
+            <div class="modal-content large">
+                <div class="modal-header">
+                    <h2>🏪 Loja Completa</h2>
+                    <button class="close-btn" onclick="closeShop()">&times;</button>
+                </div>
+                <div class="modal-tabs">
+                    <button class="tab-btn active" onclick="switchTab('seeds')">🌱 Sementes</button>
+                    <button class="tab-btn" onclick="switchTab('gear')">⚙️ Equipamentos</button>
+                    <button class="tab-btn" onclick="switchTab('eggs')">🥚 Ovos</button>
+                </div>
+                <div class="modal-body">
+                    <div id="seedsTab" class="tab-content active"></div>
+                    <div id="gearTab" class="tab-content"></div>
+                    <div id="eggsTab" class="tab-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Plant Details Modal -->
+        <div id="plantDetailModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="plantName">Planta</h2>
+                    <button class="close-btn" onclick="closePlantDetail()">&times;</button>
+                </div>
+                <div class="modal-body" id="plantDetailBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
